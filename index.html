@@ -597,7 +597,7 @@
       <div class="shell">
         <header class="section-head"><h2 data-en="Projects" data-zh="项目">Projects</h2></header>
         <section class="project-group" id="e-live-demos">
-          <div class="group-title"><h3 data-en="Runnable systems" data-zh="可运行系统">Runnable systems</h3><span class="mono">02</span></div>
+          <div class="group-title"><h3 data-en="Runnable systems" data-zh="可运行系统">Runnable systems</h3><span class="mono">03</span></div>
           <div class="project-grid">
             <article class="project-card">
               <p class="card-meta" data-en="Live demo · Agent memory layer" data-zh="在线演示 · Agent Memory 层">Live demo · Agent memory layer</p>
@@ -613,12 +613,26 @@
               <div class="project-links"><a href="https://clinical-bazi-web.vercel.app/" target="_blank" rel="noopener">Live Demo ↗</a><a href="https://github.com/HaoPan036/clinical-bazi-web" target="_blank" rel="noopener">GitHub ↗</a></div>
               <div class="project-foot"><strong class="proof" data-en="Public · Runnable end to end" data-zh="公开访问 · 端到端可运行">Public · Runnable end to end</strong><button class="detail-btn" type="button" data-project="bazi" aria-haspopup="dialog" aria-controls="project-dialog"><span data-en="Details" data-zh="详情">Details</span><span aria-hidden="true">↗</span></button></div>
             </article>
+            <article class="project-card" id="agent-handoff">
+              <p class="card-meta" data-en="Open source · Agent Skill" data-zh="开源工具 · Agent Skill">Open source · Agent Skill</p>
+              <h3>Agent Handoff</h3>
+              <p data-en="Hand unfinished coding work to a new session with a record of changes, test results, and the next step." data-zh="把代码改动、测试结果和下一步写进交接文档，让新会话接着做。">Hand unfinished coding work to a new session with a record of changes, test results, and the next step.</p>
+              <div class="project-links"><a href="https://github.com/HaoPan036/agent-handoff" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/HaoPan036/agent-handoff/blob/main/examples/HANDOFF.example.md" target="_blank" rel="noopener"><span data-en="Example" data-zh="交接示例">Example</span> ↗</a></div>
+              <div class="project-foot"><strong class="proof" data-en="Git state · Tests · Next step" data-zh="Git 状态 · 测试结果 · 下一步">Git state · Tests · Next step</strong><button class="detail-btn" type="button" data-project="handoff" aria-haspopup="dialog" aria-controls="project-dialog"><span data-en="Details" data-zh="详情">Details</span><span aria-hidden="true">↗</span></button></div>
+            </article>
           </div>
         </section>
 
         <section class="project-group">
-          <div class="group-title"><h3 data-en="Applied agents, ML &amp; data systems" data-zh="应用 Agent、机器学习与数据系统">Applied agents, ML &amp; data systems</h3><span class="mono">05</span></div>
+          <div class="group-title"><h3 data-en="Applied agents, ML &amp; data systems" data-zh="应用 Agent、机器学习与数据系统">Applied agents, ML &amp; data systems</h3><span class="mono">06</span></div>
           <div class="project-grid">
+            <article class="project-card" id="agent-handoff-eval">
+              <p class="card-meta" data-en="Python CLI · Agent evaluation" data-zh="Python 命令行工具 · Agent 评测">Python CLI · Agent evaluation</p>
+              <h3>Agent Handoff Eval</h3>
+              <p data-en="Compare native context compaction and written handoffs on the same coding task." data-zh="在同一道编程任务上，比较原生上下文压缩和文档交接的效果。">Compare native context compaction and written handoffs on the same coding task.</p>
+              <div class="project-links"><a href="https://github.com/HaoPan036/agent-handoff-eval" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/HaoPan036/agent-handoff-eval/blob/main/docs/protocol.md" target="_blank" rel="noopener"><span data-en="Protocol" data-zh="评测方法">Protocol</span> ↗</a></div>
+              <div class="project-foot"><strong class="proof" data-en="Pass rate · Tokens per success" data-zh="通过率 · 每次成功的 Token 消耗">Pass rate · Tokens per success</strong><button class="detail-btn" type="button" data-project="handoffEval" aria-haspopup="dialog" aria-controls="project-dialog"><span data-en="Details" data-zh="详情">Details</span><span aria-hidden="true">↗</span></button></div>
+            </article>
             <article class="project-card" id="e-surviv">
               <p class="card-meta" data-en="Public source · Code-as-policy" data-zh="公开源码 · Code-as-policy">Public source · Code-as-policy</p>
               <h3 data-en="Hand-Coded Adversarial Agent" data-zh="手写对抗 Agent">Hand-Coded Adversarial Agent</h3>
@@ -949,6 +963,57 @@
         links: [
           { label: { en: "Open live demo", zh: "打开在线演示" }, url: "https://contex-cue.vercel.app/", primary: true },
           { label: { en: "View source", zh: "查看源码" }, url: "https://github.com/HaoPan036/ContexCue/" }
+        ]
+      },
+      handoff: {
+        category: { en: "Open source · Agent Skill", zh: "开源工具 · Agent Skill" },
+        title: { en: "Agent Handoff", zh: "Agent Handoff" },
+        summary: {
+          en: "When I switch from one coding agent to another, I want the next session to know what changed, what passed, and what still needs work.",
+          zh: "换一个编程助手继续工作时，我希望它能先弄清楚改了哪些代码、哪些测试已经通过、还剩下什么。"
+        },
+        proof: { en: "One Markdown file · Git and test evidence", zh: "一份 Markdown 文档 · Git 记录与测试结果" },
+        details: {
+          en: [
+            "The skill checks the branch, commit, local changes, and relevant tests before writing docs/HANDOFF.md.",
+            "It records decisions, rejected approaches, and one next task with a clear condition for completion.",
+            "The next agent compares the document with the current checkout and flags anything that has changed."
+          ],
+          zh: [
+            "生成 docs/HANDOFF.md 前，先核对分支、提交记录、本地改动和相关测试。",
+            "写下做过的决定、放弃某个方案的原因，以及下一步要做的事和验收条件。",
+            "接手的助手会先对照当前仓库，指出哪些地方和交接时不一样。"
+          ]
+        },
+        links: [
+          { label: { en: "View source", zh: "查看源码" }, url: "https://github.com/HaoPan036/agent-handoff", primary: true },
+          { label: { en: "Read an example", zh: "查看交接示例" }, url: "https://github.com/HaoPan036/agent-handoff/blob/main/examples/HANDOFF.example.md" }
+        ]
+      },
+      handoffEval: {
+        category: { en: "Python CLI · Agent evaluation", zh: "Python 命令行工具 · Agent 评测" },
+        title: { en: "Agent Handoff Eval", zh: "Agent Handoff Eval" },
+        summary: {
+          en: "When a coding session runs long, does a written handoff help the next agent finish the task with fewer tokens than native context compaction?",
+          zh: "编程会话变长后，写一份交接文档，还是让模型自动压缩上下文，哪种方式能用更少的 Token 把任务做对？"
+        },
+        proof: { en: "Codex · Claude Code · Offline scoring", zh: "Codex · Claude Code · 离线评分" },
+        details: {
+          en: [
+            "The CLI reads local session logs and identifies checkpoints where the same task could be tried both ways.",
+            "A synthetic case checks whether the agent remembers a revised export limit of 12 after the user changes it from 10.",
+            "For paired trials, it reports the pass rate and divides all tokens spent, including failed attempts, by the number of successful tasks."
+          ],
+          zh: [
+            "从本机的会话记录里找到适合交接的位置，让两组实验从同一个断点开始。",
+            "示例里，用户把导出上限从 10 改成 12。如果接手的助手还回答 10，这一项就判错。",
+            "对两组实验结果分别计算通过率，再把全部尝试消耗的 Token 除以成功任务数。失败和返工也计入成本。"
+          ]
+        },
+        note: { en: "Agents run separately. The CLI scores their results locally without making model calls.", zh: "两组任务需要另行运行。工具在本地给结果打分，评分过程不调用模型。" },
+        links: [
+          { label: { en: "View source", zh: "查看源码" }, url: "https://github.com/HaoPan036/agent-handoff-eval", primary: true },
+          { label: { en: "Evaluation protocol", zh: "评测方法" }, url: "https://github.com/HaoPan036/agent-handoff-eval/blob/main/docs/protocol.md" }
         ]
       },
       surviv: {
